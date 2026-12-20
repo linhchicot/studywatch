@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyWatch — never miss a course-page change</title>
+<style>body{font-family:system-ui;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:960px;margin:auto;padding:24px}textarea{width:100%;height:150px;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:8px;padding:10px}button{background:#f97316;border:0;padding:12px 20px;border-radius:8px;font-weight:700;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}}.add{color:#4ade80}.del{color:#f87171;text-decoration:line-through}pre{white-space:pre-wrap;background:#020617;padding:16px;border-radius:8px}</style></head>
+<body><main><h1>📚 StudyWatch</h1><p>Professors quietly change deadlines, rooms and assignment details on course pages. Paste yesterday's page text and today's — StudyWatch shows exactly what changed, line by line. Runs 100% in your browser; nothing is uploaded.</p>
+<div class="grid"><label>Before<textarea id="a">CS101 — Assignment 3
+Due: Friday 5pm
+Room: B204
+Submit via portal</textarea></label>
+<label>After<textarea id="b">CS101 — Assignment 3
+Due: Monday 9am
+Room: C110
+Submit via portal
+Bring printed copy</textarea></label></div>
+<p><button onclick="run()">Compare</button> <button onclick="save()">Save snapshot</button> <span id="msg"></span></p>
+<h2 id="summary"></h2><pre id="out"></pre>
+<p><small>Built during Syntax Hacks 2026 (Dec 14 2026–Jan 17 2027). MIT licensed.</small></p></main>
+<script src="diff.js"></script><script>
+function run(){const r=diffLines(a.value,b.value);summary.textContent=r.added+r.removed===0?'No changes 🎉':`${r.added} added · ${r.removed} removed`;
+out.innerHTML=r.lines.map(l=>`<span class="${l.t==='+'?'add':l.t==='-'?'del':''}">${l.t} ${l.s.replace(/</g,'&lt;')}</span>`).join('\n');}
+function save(){localStorage.setItem('studywatch',b.value);msg.textContent='Saved locally ✓';}
+const saved=localStorage.getItem('studywatch');if(saved)a.value=saved;run();
+</script></body></html>
